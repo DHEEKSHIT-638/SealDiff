@@ -73,4 +73,37 @@ describe('@sealdiff/api Phase 0 skeleton', () => {
       })
     ).toThrow(/Invalid server environment configuration|JWT_SECRET/);
   });
+
+  it('enforces bcryptCost >= 12 in production while allowing lower cost under NODE_ENV=test', () => {
+    expect(() =>
+      createApp({
+        nodeEnv: 'production',
+        jwtSecret: 'production-test-secret-at-least-32-chars',
+        bcryptCost: 4
+      })
+    ).toThrow(/bcryptCost must be at least 12 in production/);
+
+    expect(() =>
+      createApp({
+        nodeEnv: 'production',
+        jwtSecret: 'production-test-secret-at-least-32-chars',
+        bcryptCost: 11
+      })
+    ).toThrow(/bcryptCost must be at least 12 in production/);
+
+    expect(() =>
+      createApp({
+        nodeEnv: 'production',
+        jwtSecret: 'production-test-secret-at-least-32-chars',
+        bcryptCost: 12
+      })
+    ).not.toThrow();
+
+    expect(() =>
+      createApp({
+        nodeEnv: 'test',
+        bcryptCost: 4
+      })
+    ).not.toThrow();
+  });
 });

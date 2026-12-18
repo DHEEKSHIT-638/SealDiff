@@ -12,6 +12,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      MONGOMS_VERSION: '8.3.16'
+      MONGOMS_DOWNLOAD_DIR: ${{ runner.temp }}/mongodb-binaries
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,6 +27,17 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Cache MongoDB 8.3.16 binary
+        id: cache-mongodb
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/mongodb-binaries
+          key: mongodb-${{ runner.os }}-8.3.16
+
+      - name: Pre-download MongoDB 8.3.16 binary
+        if: steps.cache-mongodb.outputs.cache-hit != 'true'
+        run: node -e "import('mongodb-memory-server').then(({ MongoBinary }) => MongoBinary.getPath())"
 
       - name: Lint
         run: npm run lint

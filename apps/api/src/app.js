@@ -38,6 +38,20 @@ export function createApp(options = {}) {
     throw new Error('jwtSecret is required to initialize Express application.');
   }
 
+  const bcryptCost = options.bcryptCost ?? 12;
+  if (
+    typeof bcryptCost !== 'number' ||
+    !Number.isInteger(bcryptCost) ||
+    bcryptCost < 4 ||
+    (nodeEnv === 'production' && bcryptCost < 12)
+  ) {
+    throw new Error(
+      nodeEnv === 'production'
+        ? 'bcryptCost must be at least 12 in production.'
+        : 'bcryptCost must be an integer >= 4.'
+    );
+  }
+
   const app = express();
 
   if (nodeEnv === 'production') {
@@ -79,7 +93,7 @@ export function createApp(options = {}) {
     createAuthRouter({
       jwtSecret,
       nodeEnv,
-      bcryptCost: options.bcryptCost ?? 12,
+      bcryptCost,
       authRateLimit: options.authRateLimit
     })
   );

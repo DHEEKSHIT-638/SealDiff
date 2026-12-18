@@ -61,6 +61,7 @@ export async function deleteRule({ ownerId, projectId, variableName }) {
   const project = await getOwnedProjectDoc(ownerId, projectId);
   await Rule.deleteOne({
     projectId: project._id,
-    variableName
+    variableName,
+    ...activeDemoFilter()
   });
 }

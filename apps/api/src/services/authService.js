@@ -4,8 +4,8 @@ import { activeDemoFilter } from '../models/helpers.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { signSessionToken } from '../middleware/auth.js';
 
-// Precomputed dummy bcrypt hash (cost 10) for constant-time missing-user fallback.
-const DUMMY_PASSWORD_HASH = '$2b$10$CwTycUXWue0Thq9StjUM0uJ8uP2f8h7F7V3z6x5y4w3v2u1t0s9rO';
+// Precomputed with bcrypt cost 12 to match the production password hashing policy.
+const DUMMY_PASSWORD_HASH = '$2b$12$MUN2jtq8Bxr/TaCqEQHpROBP.k0kFWgfp6eoR7oqL.JdBLWvM2cmu';
 
 /**
  * Registers a new user with asynchronous bcryptjs password hashing.

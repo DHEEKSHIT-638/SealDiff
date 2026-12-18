@@ -1,27 +1,14 @@
-import fs from 'node:fs';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
-const CANDIDATE_WINDOWS_MONGOD = [
-  'C:/Program Files/MongoDB/Server/9.0/bin/mongod.exe',
-  'C:/Program Files/MongoDB/Server/8.0/bin/mongod.exe',
-  'C:/Program Files/MongoDB/Server/7.0/bin/mongod.exe'
-];
-
 function resolveSystemBinary() {
-  if (process.env.MONGOMS_SYSTEM_BINARY) {
-    return process.env.MONGOMS_SYSTEM_BINARY;
-  }
-  for (const candidate of CANDIDATE_WINDOWS_MONGOD) {
-    if (fs.existsSync(candidate)) {
-      return candidate;
-    }
-  }
-  return undefined;
+  const configured = process.env.MONGOMS_SYSTEM_BINARY?.trim();
+  return configured ? configured : undefined;
 }
 
 /**
- * Starts an isolated ephemeral MongoMemoryServer (reusing local mongod if installed)
+ * Starts an isolated ephemeral MongoMemoryServer (honoring MONGOMS_SYSTEM_BINARY
+ * only when explicitly configured, otherwise using MongoMemoryServer's default version)
  * and connects Mongoose cleanly for integration tests.
  */
 export async function startTestMongo() {

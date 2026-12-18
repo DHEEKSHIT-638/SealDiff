@@ -38,7 +38,6 @@ async function main() {
     nodeEnv: 'production',
     jwtSecret: 'e2e-canary-test-jwt-secret-min-32-chars',
     appOrigin: APP_ORIGIN,
-    bcryptCost: 4,
     authRateLimit: { skip: () => true }
   });
 

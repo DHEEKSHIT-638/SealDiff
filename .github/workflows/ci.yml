@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MONGOMS_VERSION: '8.3.16'
-      MONGOMS_DOWNLOAD_DIR: ${{ runner.temp }}/mongodb-binaries
+      MONGOMS_PREFER_GLOBAL_PATH: 'true'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
         id: cache-mongodb
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/mongodb-binaries
+          path: ~/.cache/mongodb-binaries
           key: mongodb-${{ runner.os }}-8.3.16
 
       - name: Pre-download MongoDB 8.3.16 binary

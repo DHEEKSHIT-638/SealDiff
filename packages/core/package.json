@@ -1,0 +1,14 @@
+{
+  "name": "@sealdiff/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared deterministic parser, HMAC sealing, flags, and rule engine for Sealdiff",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "devDependencies": {
+    "dotenv": "^18.0.10"
+  }
+}

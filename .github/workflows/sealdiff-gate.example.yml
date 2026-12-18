@@ -1,0 +1,33 @@
+# Example release-gate workflow using `sealdiff check` (P0-B mandatory).
+# Any non-zero exit code (1 = HOLD, 2 = evaluation error) fails the job.
+# Never set `continue-on-error: true` and never echo SEALDIFF_TOKEN or SEALDIFF_KEY.
+name: Sealdiff Release Gate (Example)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Sealdiff candidate gate
+        env:
+          SEALDIFF_URL: ${{ secrets.SEALDIFF_URL }}
+          SEALDIFF_TOKEN: ${{ secrets.SEALDIFF_TOKEN }}
+          SEALDIFF_KEY: ${{ secrets.SEALDIFF_KEY }}
+        run: npx sealdiff check --env production --file ./samples/production-fixed.env.example

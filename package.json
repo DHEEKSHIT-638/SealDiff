@@ -1,0 +1,36 @@
+{
+  "name": "sealdiff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-first environment configuration comparison and release gating platform",
+  "engines": {
+    "node": ">=24.15.0 <25.0.0",
+    "npm": ">=11.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@sealdiff/api run dev",
+    "dev:web": "npm --workspace=@sealdiff/web run dev",
+    "build": "npm --workspace=@sealdiff/web run build",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "db:indexes": "npm --workspace=@sealdiff/api run db:indexes",
+    "start": "npm --workspace=@sealdiff/api run start"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "vitest": "^5.1.2"
+  }
+}

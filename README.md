@@ -7,8 +7,8 @@
 ## 1. Status & Verification
 
 - **Implementation Scope**: Both mandatory milestones **P0-A** (privacy foundation & browser workbench) and **P0-B** (CI tokens, release-gate API, `sealdiff check` CLI, and CI workflow) plus **P1** enhancements (fingerprint-bound self-lapsing waivers, snapshot history & seal-diff comparison, and one-click synthetic sample fixture onboarding via Glass Envelope) are implemented and verified locally.
-- **CI Workflow**: Defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) (runs `npm ci`, `npm run lint`, `npm test`, core coverage, `npm run build`, and Playwright privacy canary) alongside the release-gate template [.github/workflows/sealdiff-gate.example.yml](.github/workflows/sealdiff-gate.example.yml).
-- **Demo**: Tested locally against MongoDB Community `9.0.9` and isolated `MongoMemoryServer` instances; no paid cloud hosting is required.
+- **CI Workflow**: Defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) (passed on GitHub Actions with MongoDB `8.3.16` configured; runs `npm ci`, `npm run lint`, `npm test`, core coverage, `npm run build`, and Playwright privacy canary) alongside the release-gate template [.github/workflows/sealdiff-gate.example.yml](.github/workflows/sealdiff-gate.example.yml).
+- **Demo & Evidence**: Tested locally against MongoDB Community `9.0.9` and isolated `MongoMemoryServer` instances; visual product, testing/CI, and CodeZero mission evidence is indexed in [evidence/README.md](evidence/README.md). No paid cloud hosting is required.
 
 ---
 
@@ -123,6 +123,7 @@ sealdiff/
 │   └── core/                # Shared parser, flags, sdl1_ key codec, Web Crypto HMAC, rule engine, tests
 ├── samples/                 # Synthetic .env.example fixtures (local, staging, production, production-fixed)
 ├── e2e/                     # Playwright privacy canary & isolated production test server
+├── evidence/                # Screenshots for 01-product, 02-testing-and-ci, and 03-development-process
 ├── docs/                    # PLAN.md, IMPLEMENTATION_PLAN.md, ARCHITECTURE.md, DATABASE_DESIGN.md, THREAT_MODEL.md, TESTING.md, LIMITATIONS.md, CODE0_LOG.md, adr/
 ├── .github/workflows/       # ci.yml and sealdiff-gate.example.yml
 ├── .env.example
@@ -207,7 +208,8 @@ Synthetic fixtures in [samples/](samples/) contain zero real credentials:
 | Check | Command | Observed Result |
 |---|---|---|
 | Lint | `npm run lint` | Exit `0` (0 errors, 0 warnings) |
-| Full Unit, MongoDB, API & CLI Suite | `npm test` | **18 test files passed, 54 tests passed** |
+| Full Unit, MongoDB, API & CLI Suite | `npm test` | **20 test files passed, 57 tests passed** (final local result) |
+| GitHub Actions CI | [.github/workflows/ci.yml](.github/workflows/ci.yml) | **Passed** with MongoDB `8.3.16` configured (`MONGOMS_VERSION=8.3.16`; lint, `npm test`, core coverage, build, and Playwright canary) |
 | Core Coverage | `npx vitest run --project core --coverage --coverage.include="packages/core/src/**/*.js"` | **23/23 tests passed; 93.75% lines, 92.96% stmts, 98.14% funcs** |
 | Production Web Build | `npm run build` | Exit `0` (Vite 8.4.4 built `apps/web/dist`) |
 | MongoDB Indexes | `npm run db:indexes` | Exit `0` (all 6 collections and unique/compound/TTL indexes verified) |

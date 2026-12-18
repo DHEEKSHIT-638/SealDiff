@@ -8,18 +8,23 @@
    - `flags.test.js`: `empty`, conservative `placeholder`, hostname-strict `localhost`, `whitespace`, `hashCut`.
    - `rules.test.js`: Full finding table coverage (`MISSING`, `EMPTY`, `PLACEHOLDER`, `LOCALHOST`, `SHARED_SECRET`, `MISMATCH`, `MUST_DIFFER`, `HASH_CUT`, `DUPLICATE_KEY`, `WHITESPACE`), protected vs unprotected severities, deterministic sorting, fail-closed `computeVerdict`, waiver fingerprint invalidation, and `samples/*.env.example` `HOLD` / `PASS` matrix verification.
    - `payload.test.js`: Strict payload builder rejecting all 10 forbidden fields and malformed entries.
+   - `smoke.test.js`: Core package export and initialization smoke check.
 
 2. **API & MongoDB (`apps/api/tests/`)**
-   - `health.test.js`: Importable `createApp()`, `/health` & `/api/v1/health`, canonical 404 error envelope, malformed JSON `400`, >100kb `413`, Helmet CSP headers, `loadEnv()` validation.
+   - `health.test.js`: Importable `createApp()`, `/health` & `/api/v1/health`, canonical 404 error envelope, malformed JSON `400`, >100kb `413`, Helmet CSP headers, `loadEnv()` validation, and production `bcryptCost >= 12` enforcement.
+   - `authService.test.js`: Verifies missing-account `DUMMY_PASSWORD_HASH` uses valid cost-12 bcrypt, rejects wrong passwords, and returns generic `INVALID_CREDENTIALS`.
    - `mongo.test.js`: All 6 Mongoose models/collections, `createIndexes()` & `listIndexes()` verification (unique, compound, TTL `expireAfterSeconds: 0`), `demoExpiresAt` filtering, deterministic latest-snapshot aggregation with equal-timestamp `_id` tie-breaking.
+   - `ruleService.test.js`: Verifies `deleteRule()` deletes normal and active demo rules while ignoring expired demo rules via `activeDemoFilter()`.
    - `api.p0a.test.js`: Registration/login/logout/me, generic `401`, auth rate limit (`429`), `Origin` check (`403`), cross-owner `404` isolation, one-time `key-check` (`409` on second call), environment CRUD/limits, strict `400` rejection of all forbidden raw/key fields and `$` operators, append-only snapshots, and fixture matrix.
    - `api.p0b.test.js`: CI token creation (one-time plaintext, SHA-256 hash stored, hash/plaintext omitted on list), cross-user `404`, gate token denied on `/projects` (`401`), `/gate/context`, `/gate/check` `HOLD`/`PASS`, non-persistence of candidate snapshots, `403` outside allowed environments, `400` on forbidden fields, and revocation (`401`).
+   - `api.p1.test.js`: P1 fingerprint-bound waivers, auto-lapse on seal change, snapshot history listing, and environment delete guards for active waivers/CI tokens.
 
 3. **Browser Workbench (`apps/web/tests/`)**
    - `keyStore.test.js`: Memory-only key lifecycle and zero writes to `localStorage`, `sessionStorage`, or `document.cookie`.
    - `glassEnvelope.test.jsx`: Local-only value display vs safe outgoing JSON preview and upload payload verification; line-number-only parse error display.
    - `workbench.test.jsx`: `PASS`, `HOLD`, `No file yet`, `SealGlyph`, `FindingDrawer`, and `RuleEditorModal`.
    - `tokens.test.jsx`: CI token creation, one-time reveal, and revocation.
+   - `p1.test.jsx`: P1 waiver creation/revocation in `FindingDrawer` and `SnapshotHistoryModal` seal-diff rows.
    - `app.test.jsx`: Unauthenticated redirect and authenticated project list.
 
 4. **CLI (`apps/cli/tests/cli.test.js`)**

@@ -14,7 +14,7 @@ npm run build
 node e2e/startTestServer.mjs
 ```
 
-- Starts an isolated ephemeral `MongoMemoryServer` (honoring `MONGOMS_SYSTEM_BINARY` or local Windows `mongod.exe` if installed) and serves the built React app + Express 5 API on **`http://127.0.0.1:4100`**.
+- Starts an isolated ephemeral `MongoMemoryServer` (honoring `MONGOMS_SYSTEM_BINARY` only when explicitly configured; otherwise using `MongoMemoryServer`'s configured binary) and serves the built React app + Express 5 API on **`http://127.0.0.1:4100`**.
 - Everything works identically to production mode; press `Ctrl + C` when finished.
 
 For full local development mode (hot-reloading Vite + Express API against `mongodb://127.0.0.1:27017/sealdiff`), see [README.md §9–10](../README.md#9-installation--environment-variables).

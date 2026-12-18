@@ -51,8 +51,9 @@ npm run test:e2e
 ```
 
 - **CI environment**: [../.github/workflows/ci.yml](../.github/workflows/ci.yml) pins `MONGOMS_VERSION: '8.3.16'` and caches `~/.cache/mongodb-binaries` so `MongoMemoryServer` runs against MongoDB `8.3.16`.
-- **Local MongoDB binary**: `apps/api/tests/helpers/db.js` uses `MongoMemoryServer`'s configured binary by default unless `MONGOMS_SYSTEM_BINARY` is explicitly set. If you already have MongoDB Community Server installed locally (e.g., `9.0.9`) and want to run `npm test` without downloading `8.3.16`, set:
+- **Local MongoDB binary**: Both `apps/api/tests/helpers/db.js` and `e2e/startTestServer.mjs` use `MongoMemoryServer`'s configured binary by default unless `MONGOMS_SYSTEM_BINARY` is explicitly set. If you already have MongoDB Community Server installed locally (e.g., `9.0.9`) and want to run `npm test` or `npm run test:e2e` without downloading `8.3.16`, set:
   ```powershell
   $env:MONGOMS_SYSTEM_BINARY="C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe"
   npm test
+  npm run test:e2e
   ```

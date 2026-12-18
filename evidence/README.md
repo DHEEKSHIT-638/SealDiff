@@ -22,8 +22,8 @@ Structured visual evidence for Sealdiff's product workflows, privacy invariants,
 | `09-local-test-suite.png` | Local terminal output for `npm test` (`20` test files passed, `57` tests passed). |
 | `10-lint-build.png` | Local terminal output for `npm run lint` and `npm run build`. |
 | `11-privacy-e2e.png` | Local terminal output for `npm run test:e2e` (Playwright privacy canary pass). |
-| `12-github-actions-success.png` | GitHub Actions workflow run `#3` (`e6b01dd`) summary showing `Success` in `56s`. |
-| `13-mongodb-ci-cache.png` | GitHub Actions `verify` job steps showing `Cache MongoDB 8.3.16 binary` and `Pre-download MongoDB 8.3.16 binary` passing. |
+| `12-github-actions-success.png` | GitHub Actions workflow run `#6` (`bc89aac`) summary showing `Success` in `1m 0s`. |
+| `13-mongodb-ci-cache.png` | GitHub Actions `verify` job steps from run `#6` showing `Cache MongoDB 8.3.16 binary` restored and `Pre-download MongoDB 8.3.16 binary` skipped. |
 
 ### `03-development-process/`
 | File | Description |

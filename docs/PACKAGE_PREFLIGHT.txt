@@ -1,0 +1,123 @@
+Sealdiff Live npm Registry Preflight
+Date checked: 2026-12-17
+OS: Windows 11
+Node.js: v24.15.0
+npm: 11.13.0
+Registry: https://registry.npmjs.org/
+
+=== react ===
+{ "version": "19.3.1", "engines": { "node": ">=0.10.0" } }
+
+=== react-dom ===
+{ "version": "19.3.1", "peerDependencies": { "react": "^19.3.1" } }
+
+=== vite ===
+{
+  "version": "8.4.4",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "peerDependencies": {
+    "@types/node": "^20.19.0 || >=22.12.0",
+    "esbuild": "^0.27.0 || ^0.28.0"
+  }
+}
+
+=== @vitejs/plugin-react ===
+{
+  "version": "6.3.1",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "peerDependencies": { "vite": "^8.0.0" }
+}
+
+=== react-router ===
+{
+  "version": "8.5.5",
+  "engines": { "node": ">=22.22.0" },
+  "peerDependencies": { "react": ">=19.2.7", "react-dom": ">=19.2.7" }
+}
+
+=== @tanstack/react-query ===
+{
+  "version": "5.108.7",
+  "peerDependencies": { "react": "^18 || ^19" }
+}
+
+=== lucide-react ===
+{
+  "version": "1.94.0",
+  "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0" }
+}
+
+=== express ===
+{ "version": "5.3.0", "engines": { "node": ">= 18" } }
+
+=== mongoose ===
+{
+  "version": "9.13.6",
+  "engines": { "node": ">=20.19.0" },
+  "dependencies": { "mongodb": "~7.9" }
+}
+
+=== zod ===
+"4.6.7"
+
+=== bcryptjs ===
+"3.0.3"
+
+=== helmet ===
+{ "version": "9.0.0", "engines": { "node": ">=22.0.0" } }
+
+=== express-rate-limit ===
+{
+  "version": "8.7.6",
+  "engines": { "node": ">= 16" },
+  "peerDependencies": { "express": ">= 4.11" }
+}
+
+=== cookie-parser ===
+{ "version": "1.4.7", "engines": { "node": ">= 0.8.0" } }
+
+=== jsonwebtoken ===
+{ "version": "9.0.3", "engines": { "npm": ">=6", "node": ">=12" } }
+
+=== dotenv ===
+{ "version": "18.0.10", "engines": { "node": ">=12" } }
+
+=== vitest ===
+{
+  "version": "5.1.2",
+  "engines": { "node": "^22.12.0 || ^24.0.0 || >=26.0.0" },
+  "peerDependencies": {
+    "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "jsdom": "*"
+  }
+}
+
+=== @vitest/coverage-v8 ===
+{ "version": "5.1.2", "peerDependencies": { "vitest": "5.1.2" } }
+
+=== supertest ===
+{ "version": "7.3.2", "engines": { "node": ">=14.18.0" } }
+
+=== mongodb-memory-server ===
+{
+  "version": "12.0.0",
+  "engines": { "node": ">=20.19.0" },
+  "dependencies": { "tslib": "^2.9.1", "mongodb-memory-server-core": "12.0.0" }
+}
+
+=== playwright & @playwright/test ===
+{ "version": "1.66.0", "engines": { "node": ">=20" } }
+
+=== eslint & plugins ===
+eslint: 10.17.0 (engines.node: "^20.19.0 || ^22.13.0 || >=24")
+@eslint/js: 10.0.1 (engines.node: "^20.19.0 || ^22.13.0 || >=24", peerDependencies: { "eslint": "^10.0.0" })
+globals: 17.15.0 (engines.node: ">=18")
+eslint-plugin-react-hooks: 7.1.1 (peerDependencies: { "eslint": "... || ^10.0.0" })
+eslint-plugin-react-refresh: 0.5.8 (peerDependencies: { "eslint": "^9 || ^10" })
+
+=== jsdom & testing-library ===
+jsdom: 31.3.0 (engines.node: "^22.22.2 || ^24.15.0 || >=26.0.0")
+@testing-library/dom: 10.4.2 (engines.node: ">=18")
+@testing-library/react: 16.3.3 (peerDependencies: { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "@testing-library/dom": "^10.0.0" })
+@testing-library/jest-dom: 8.0.0 (engines.node: ">=22", peerDependencies: { "vitest": ">=5 <6", "@testing-library/dom": ">=10 <11" })

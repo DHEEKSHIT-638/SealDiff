@@ -1,0 +1,10 @@
+# Sealdiff Known Limitations
+
+1. **Client-attested value flags**: Because the backend never receives raw `.env` values or the `sdl1_` project key, it cannot verify `EMPTY`, `PLACEHOLDER`, `LOCALHOST`, `WHITESPACE`, or `HASH_CUT` flags independently. A modified browser client or compromised CI runner can falsify those boolean flags.
+2. **Equality leakage within a project**: Same-variable HMAC seals deliberately match across environments when values are identical (`JWT_SECRET` in `staging` and `production`). A database compromise reveals equality patterns across environments for a variable, though not the underlying plaintext.
+3. **No key recovery**: Losing the `sdl1_` project key means existing snapshots cannot be matched against newly sealed files. Recovery requires creating a new project or re-initializing snapshots under a new project/key.
+4. **Compromised client / XSS boundary**: While the key is unlocked in tab memory, malicious browser extensions, XSS, or compromised first-party JS served by an attacker-controlled server could read in-memory values or the key. Helmet CSP and zero third-party scripts mitigate external injection, not server compromise.
+5. **Heuristics are advisory**: `SECRET_LIKE` variable-name matching, `PLACEHOLDER` patterns, `LOCALHOST` URL checks, `HASH_CUT`, and `WHITESPACE` are deterministic heuristics, not semantic static analysis or runtime secret validation.
+6. **Append-only API vs DB admin**: Snapshots have no `PUT`/`PATCH`/`DELETE` API routes, making snapshot history append-only for application users; this is not a cryptographic WORM ledger against a database administrator.
+7. **Asynchronous MongoDB TTL cleanup**: `demoExpiresAt` TTL indexes delete expired demo documents asynchronously in MongoDB's background thread. Application queries enforce `activeDemoFilter()` so expired demo records become invisible immediately, even before physical deletion.
+8. **P1 waivers scope**: Fingerprint-bound waivers suppress only the exact computed `findingFingerprint` (`code:envId:variableName:seal`) and auto-lapse on value/seal change, but they do not include time-based expiry or multi-approver workflows.

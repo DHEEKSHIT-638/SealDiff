@@ -1,0 +1,43 @@
+# Sealdiff Testing Strategy & Verification
+
+## 1. Test Layers
+
+1. **Shared Core (`packages/core/tests/`)**
+   - `crypto.test.js`: `sdl1_` key generation/decoding, malformed/non-canonical rejection, Web Crypto (`crypto.subtle`) vs `node:crypto` `createHmac` byte-for-byte known-answer tests, project/variable domain separation, 5×5 `SealGlyph`.
+   - `parser.test.js`: Differential test against `dotenv@18.0.10` (`dotenv.parse`) across BOM, CRLF/LF, `export`, single/double/backtick quotes, multiline quoted values, escapes, inline comments, duplicates, size/line/variable limits, and line-number-only errors (asserting secrets never appear in error messages).
+   - `flags.test.js`: `empty`, conservative `placeholder`, hostname-strict `localhost`, `whitespace`, `hashCut`.
+   - `rules.test.js`: Full finding table coverage (`MISSING`, `EMPTY`, `PLACEHOLDER`, `LOCALHOST`, `SHARED_SECRET`, `MISMATCH`, `MUST_DIFFER`, `HASH_CUT`, `DUPLICATE_KEY`, `WHITESPACE`), protected vs unprotected severities, deterministic sorting, fail-closed `computeVerdict`, waiver fingerprint invalidation, and `samples/*.env.example` `HOLD` / `PASS` matrix verification.
+   - `payload.test.js`: Strict payload builder rejecting all 10 forbidden fields and malformed entries.
+
+2. **API & MongoDB (`apps/api/tests/`)**
+   - `health.test.js`: Importable `createApp()`, `/health` & `/api/v1/health`, canonical 404 error envelope, malformed JSON `400`, >100kb `413`, Helmet CSP headers, `loadEnv()` validation.
+   - `mongo.test.js`: All 6 Mongoose models/collections, `createIndexes()` & `listIndexes()` verification (unique, compound, TTL `expireAfterSeconds: 0`), `demoExpiresAt` filtering, deterministic latest-snapshot aggregation with equal-timestamp `_id` tie-breaking.
+   - `api.p0a.test.js`: Registration/login/logout/me, generic `401`, auth rate limit (`429`), `Origin` check (`403`), cross-owner `404` isolation, one-time `key-check` (`409` on second call), environment CRUD/limits, strict `400` rejection of all forbidden raw/key fields and `$` operators, append-only snapshots, and fixture matrix.
+   - `api.p0b.test.js`: CI token creation (one-time plaintext, SHA-256 hash stored, hash/plaintext omitted on list), cross-user `404`, gate token denied on `/projects` (`401`), `/gate/context`, `/gate/check` `HOLD`/`PASS`, non-persistence of candidate snapshots, `403` outside allowed environments, `400` on forbidden fields, and revocation (`401`).
+
+3. **Browser Workbench (`apps/web/tests/`)**
+   - `keyStore.test.js`: Memory-only key lifecycle and zero writes to `localStorage`, `sessionStorage`, or `document.cookie`.
+   - `glassEnvelope.test.jsx`: Local-only value display vs safe outgoing JSON preview and upload payload verification; line-number-only parse error display.
+   - `workbench.test.jsx`: `PASS`, `HOLD`, `No file yet`, `SealGlyph`, `FindingDrawer`, and `RuleEditorModal`.
+   - `tokens.test.jsx`: CI token creation, one-time reveal, and revocation.
+   - `app.test.jsx`: Unauthenticated redirect and authenticated project list.
+
+4. **CLI (`apps/cli/tests/cli.test.js`)**
+   - Refuses `--key`/`--token` CLI flags (`exit 2`).
+   - Tests against live Express + MongoMemoryServer: bad fixture (`exit 1`), fixed fixture via real spawned child process (`exit 0`), wrong key (`exit 2`, zero `/gate/check` requests), revoked token (`exit 2`), network failure (`exit 2`), zero secrets in stdout/stderr/HTTP bodies, and zero candidate snapshot persistence.
+
+5. **Playwright Privacy Canary (`e2e/privacy-canary.spec.js`)**
+   - Full browser journey against production Express serving `apps/web/dist`.
+   - Asserts zero canary secrets or `sdl1_` key in every captured HTTP request URL/header/body, zero key persistence in browser storage (`localStorage`, `sessionStorage`, `IndexedDB`, cookies), same-origin requests only, CSP without `unsafe-eval`, strict `400` on malicious `value`/`projectKey` payloads, and CI token create/revoke UI.
+   - Verified failing under a controlled leak probe mutation before reverting and re-running green.
+
+## 2. Commands
+
+```powershell
+npm run lint
+npm test
+npx vitest run --project core --coverage --coverage.include="packages/core/src/**/*.js"
+npm run build
+npm run db:indexes
+npm run test:e2e
+```

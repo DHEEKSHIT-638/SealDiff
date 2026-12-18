@@ -1,0 +1,39 @@
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pass {
+  color: var(--status-pass);
+  background-color: var(--status-pass-bg);
+}
+
+.warn {
+  color: var(--status-warn);
+  background-color: var(--status-warn-bg);
+}
+
+.hold {
+  color: var(--status-hold);
+  background-color: var(--status-hold-bg);
+}
+
+.info {
+  color: var(--status-info);
+  background-color: var(--status-info-bg);
+}
+
+.neutral {
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-envelope);
+}

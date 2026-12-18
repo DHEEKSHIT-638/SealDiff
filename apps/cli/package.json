@@ -1,0 +1,13 @@
+{
+  "name": "@sealdiff/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sealdiff local CLI release gate",
+  "bin": {
+    "sealdiff": "./bin/sealdiff.js"
+  },
+  "dependencies": {
+    "@sealdiff/core": "*"
+  }
+}

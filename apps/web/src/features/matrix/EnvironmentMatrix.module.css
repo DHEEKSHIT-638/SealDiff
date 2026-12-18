@@ -1,0 +1,242 @@
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-envelope);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 44rem;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--border-envelope);
+  border-right: 1px solid var(--border-envelope);
+  padding: 0.8125rem 0.875rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.table th:last-child,
+.table td:last-child {
+  border-right: none;
+}
+
+.table thead th {
+  background-color: var(--bg-envelope-tint);
+}
+
+.table thead th:first-child,
+.table tbody th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  box-shadow: 1px 0 0 var(--border-envelope);
+}
+
+.table thead th:first-child {
+  z-index: 3;
+  background-color: var(--bg-envelope-tint);
+}
+
+.table tbody th:first-child {
+  background-color: var(--bg-paper);
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+  background-color: var(--bg-envelope-tint);
+}
+
+.envHeader {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 13.5rem;
+}
+
+.envTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.envName {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.protectedBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 999px;
+  background-color: var(--brand-seal-soft);
+  color: var(--brand-seal);
+}
+
+.counts {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dropZone {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  background-color: var(--bg-paper);
+  display: grid;
+  gap: 0.375rem;
+  transition:
+    border-color 140ms var(--ease-standard),
+    background-color 140ms var(--ease-standard);
+}
+
+.dropZoneActive {
+  border-color: var(--brand-seal);
+  background-color: var(--brand-seal-soft);
+}
+
+.uploadLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border-envelope);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-standard),
+    border-color 140ms var(--ease-standard);
+}
+
+.uploadLabel:hover {
+  background-color: var(--brand-seal-soft);
+  border-color: var(--brand-seal);
+  color: var(--brand-seal);
+}
+
+.uploadLabelDisabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dropHint {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.varHeaderCell {
+  min-width: 15.5rem;
+}
+
+.varRowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.varName {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.ruleBtn {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--border-envelope);
+  background-color: var(--bg-paper);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-standard);
+}
+
+.ruleBtn:hover {
+  border-color: var(--brand-seal);
+  color: var(--brand-seal);
+}
+
+.ruleMeta {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.cellStack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mutedText {
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.findingBtn {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5625rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+  transition: opacity 140ms var(--ease-standard);
+}
+
+.findingBtn:hover {
+  opacity: 0.88;
+}
+
+.findingBLOCK {
+  color: var(--status-hold);
+  background-color: var(--status-hold-bg);
+}
+
+.findingWARN {
+  color: var(--status-warn);
+  background-color: var(--status-warn-bg);
+}
+
+.findingINFO {
+  color: var(--status-info);
+  background-color: var(--status-info-bg);
+}
+
+.findingWAIVED {
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border-style: dashed;
+}
+
+.emptyMatrix {
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  color: var(--ink-secondary);
+}

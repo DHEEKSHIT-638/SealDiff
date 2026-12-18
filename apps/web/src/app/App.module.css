@@ -1,0 +1,65 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.envelope {
+  width: 100%;
+  max-width: 42rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-envelope);
+  border-top: 4px solid var(--brand-seal);
+  border-radius: 6px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.icon {
+  color: var(--brand-seal);
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.promise {
+  margin: 0 0 1.5rem;
+  color: var(--ink-secondary);
+}
+
+.statusCard {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-envelope);
+  border-radius: 4px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.statusBadge {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.sessionLoading {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--ink-secondary);
+}

@@ -1,0 +1,148 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 60;
+}
+
+.modal {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-envelope);
+  border-top: 4px solid var(--brand-seal);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  width: 100%;
+  max-width: 32rem;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.closeBtn {
+  min-height: 44px;
+  border: 1px solid var(--border-envelope);
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-standard);
+}
+
+.closeBtn:hover {
+  background-color: var(--bg-subtle);
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.input,
+.select {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-paper);
+}
+
+.checkboxGroup {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--border-envelope);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-envelope-tint);
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.checkboxItem input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  min-height: 44px;
+  background-color: var(--brand-seal);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-standard);
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background-color: var(--brand-seal-hover);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.dangerBtn {
+  min-height: 44px;
+  background-color: var(--status-hold-bg);
+  color: var(--status-hold);
+  border: 1px solid var(--status-hold);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.errorBox {
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-hold-bg);
+  color: var(--status-hold);
+  border: 1px solid var(--status-hold);
+  font-size: 0.875rem;
+}
